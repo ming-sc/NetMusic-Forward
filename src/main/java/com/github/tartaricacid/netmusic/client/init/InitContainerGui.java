@@ -1,20 +1,16 @@
 package com.github.tartaricacid.netmusic.client.init;
 
+import com.github.tartaricacid.netmusic.NetMusic;
 import com.github.tartaricacid.netmusic.client.gui.CDBurnerMenuScreen;
 import com.github.tartaricacid.netmusic.client.gui.ComputerMenuScreen;
-import com.github.tartaricacid.netmusic.inventory.CDBurnerMenu;
-import com.github.tartaricacid.netmusic.inventory.ComputerMenu;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import com.github.tartaricacid.netmusic.init.InitContainer;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 
-@EventBusSubscriber(value = Dist.CLIENT)
 public class InitContainerGui {
-    @SubscribeEvent
-    public static void clientSetup(RegisterMenuScreensEvent event) {
-        event.register(CDBurnerMenu.TYPE, CDBurnerMenuScreen::new);
-        event.register(ComputerMenu.TYPE, ComputerMenuScreen::new);
-        // CompatRegistry.initContainerScreen(event);
+    public final static DeferredClientRegister.MenuScreen MENU_SCREEN = new DeferredClientRegister.MenuScreen(NetMusic.MOD_ID);
+
+    static {
+        MENU_SCREEN.registerScreen(InitContainer.CD_BURNER_CONTAINER, CDBurnerMenuScreen::new);
+        MENU_SCREEN.registerScreen(InitContainer.COMPUTER_CONTAINER, ComputerMenuScreen::new);
     }
 }

@@ -11,9 +11,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Supplier;
 
 public class InitBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(NetMusic.MOD_ID);
@@ -24,8 +23,8 @@ public class InitBlocks {
     public static DeferredBlock<Block> COMPUTER = BLOCKS.register("computer", BlockComputer::new);
     public static DeferredBlock<Block> BIG_MEGAPHONE = BLOCKS.register("big_megaphone", BlockBigMegaphone::new);
 
-    public static Supplier<BlockEntityType<TileEntityMusicPlayer>> MUSIC_PLAYER_TE =
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TileEntityMusicPlayer>> MUSIC_PLAYER_TE =
             TILE_ENTITIES.register("music_player", () -> new BlockEntityType<>(TileEntityMusicPlayer::new, MUSIC_PLAYER.get()));
-    public static Supplier<BlockEntityType<TileEntityBigMegaphone>> BIG_MEGAPHONE_TE =
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TileEntityBigMegaphone>> BIG_MEGAPHONE_TE =
             TILE_ENTITIES.register("big_megaphone", () -> new BlockEntityType<>(TileEntityBigMegaphone::new, BIG_MEGAPHONE.get()));
 }
