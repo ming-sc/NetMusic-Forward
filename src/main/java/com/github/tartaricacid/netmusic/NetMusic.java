@@ -2,7 +2,6 @@ package com.github.tartaricacid.netmusic;
 
 import com.github.tartaricacid.netmusic.api.NetEaseMusic;
 import com.github.tartaricacid.netmusic.api.WebApi;
-import com.github.tartaricacid.netmusic.compat.sbackpack.SBackpackCompat;
 import com.github.tartaricacid.netmusic.config.GeneralConfig;
 import com.github.tartaricacid.netmusic.init.*;
 import com.github.tartaricacid.netmusic.network.NetworkHandler;
@@ -33,9 +32,6 @@ public class NetMusic {
         modEventBus.addListener(NetworkHandler::registerPacket);
         modEventBus.addListener(InitCapabilities::registerGenericItemHandlers);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, GeneralConfig.init());
-
-        // 尽可能早的注册精妙背包兼容
-        SBackpackCompat.register();
+        modContainer.registerConfig(ModConfig.Type.LOCAL, GeneralConfig.init());
     }
 }

@@ -3,6 +3,7 @@ package com.github.tartaricacid.netmusic.inventory;
 import com.github.tartaricacid.netmusic.inventory.io.CDInput;
 import com.github.tartaricacid.netmusic.inventory.io.CDOutput;
 import com.github.tartaricacid.netmusic.item.ItemMusicCD;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -23,18 +24,15 @@ public class ComputerMenu extends AbstractContainerMenu {
     public ComputerMenu(int id, Inventory inventory) {
         super(TYPE, id);
 
-        this.addSlot(new ResourceHandlerSlot(input, input, 0, 147, 14));
-        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 79));
-
-        for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(inventory, i, 8 + i * 18, 192));
-        }
-
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 134 + i * 18));
+        this.addSlot(new ResourceHandlerSlot(input, input, 0, 147, 14, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 79, Slot.Section.RESULT) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
             }
-        }
+        });
+
+        this.addStandardInventorySlots(inventory, 8, 134);
     }
 
     @Override
@@ -70,8 +68,8 @@ public class ComputerMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        player.getInventory().placeItemBackInInventory(input.getResource(0).toStack());
-        player.getInventory().placeItemBackInInventory(output.getResource(0).toStack());
+        player.getInventory().placeItemBackInInventory(input.getResource(0).toStack(), Prediction.SERVER_ONLY);
+        player.getInventory().placeItemBackInInventory(output.getResource(0).toStack(), Prediction.SERVER_ONLY);
     }
 
     public void setSongInfo(ItemMusicCD.SongInfo setSongInfo) {

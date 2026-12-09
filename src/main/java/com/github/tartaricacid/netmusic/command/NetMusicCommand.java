@@ -7,17 +7,19 @@ import com.github.tartaricacid.netmusic.item.ItemMusicCD;
 import com.github.tartaricacid.netmusic.network.NetworkHandler;
 import com.github.tartaricacid.netmusic.network.message.GetMusicListMessage;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.LongArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -38,14 +40,14 @@ public class NetMusicCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(ROOT_NAME)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
         LiteralArgumentBuilder<CommandSourceStack> get163List = Commands.literal(GET_163_NAME);
         LiteralArgumentBuilder<CommandSourceStack> get163Song = Commands.literal(GET_163_CD_NAME);
         LiteralArgumentBuilder<CommandSourceStack> reload = Commands.literal(RELOAD_NAME);
         LiteralArgumentBuilder<CommandSourceStack> getDJSong = Commands.literal(GET_DJ_CD_NAME);
-        RequiredArgumentBuilder<CommandSourceStack, Long> songListId = Commands.argument(SONG_LIST_ID, LongArgumentType.longArg());
-        RequiredArgumentBuilder<CommandSourceStack, Long> songId = Commands.argument(SONG_ID, LongArgumentType.longArg());
-        RequiredArgumentBuilder<CommandSourceStack, Long> djId = Commands.argument(DJ_SONG_ID, LongArgumentType.longArg());
+        RequiredArgumentBuilder<CommandSourceStack, Long> songListId = Commands.argument(SONG_LIST_ID, LongArgument.longArg());
+        RequiredArgumentBuilder<CommandSourceStack, Long> songId = Commands.argument(SONG_ID, LongArgument.longArg());
+        RequiredArgumentBuilder<CommandSourceStack, Long> djId = Commands.argument(DJ_SONG_ID, LongArgument.longArg());
 
         root.then(get163List.then(songListId.executes(NetMusicCommand::getSongList)));
         root.then(get163Song.then(songId.executes(NetMusicCommand::getSong)));
@@ -56,7 +58,7 @@ public class NetMusicCommand {
 
     private static int getSong(CommandContext<CommandSourceStack> context) {
         try {
-            long songId = LongArgumentType.getLong(context, SONG_ID);
+            long songId = LongArgument.getLong(context, SONG_ID);
             ItemMusicCD.SongInfo songInfo = MusicListManage.get163Song(songId);
             if (StringUtils.isBlank(songInfo.songUrl) || StringUtils.isBlank(songInfo.songName)) {
                 context.getSource().sendSuccess(() -> Component.translatable("gui.netmusic.cd_burner.get_info_error"), false);
@@ -67,7 +69,7 @@ public class NetMusicCommand {
             boolean canPlaceIn = serverPlayer.getInventory().add(musicDisc);
             if (canPlaceIn && musicDisc.isEmpty()) {
                 musicDisc.setCount(1);
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.makeFakeItem();
                 }
@@ -76,7 +78,7 @@ public class NetMusicCommand {
                         ((serverPlayer.getRandom().nextFloat() - serverPlayer.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
                 serverPlayer.inventoryMenu.broadcastChanges();
             } else {
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.setNoPickUpDelay();
                     dropItem.setThrower(serverPlayer);
@@ -92,7 +94,7 @@ public class NetMusicCommand {
 
     private static int getSongList(CommandContext<CommandSourceStack> context) {
         try {
-            long listId = LongArgumentType.getLong(context, SONG_LIST_ID);
+            long listId = LongArgument.getLong(context, SONG_LIST_ID);
             ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
             NetworkHandler.sendToClientPlayer(new GetMusicListMessage(listId), serverPlayer);
 
@@ -139,14 +141,14 @@ public class NetMusicCommand {
 
     private static int getDJSong(CommandContext<CommandSourceStack> context) {
         try {
-            long djId = LongArgumentType.getLong(context, DJ_SONG_ID);
+            long djId = LongArgument.getLong(context, DJ_SONG_ID);
             ItemMusicCD.SongInfo songInfo = MusicListManage.getDjSong(djId);
             ItemStack musicDisc = ItemMusicCD.setSongInfo(songInfo, InitItems.MUSIC_CD.get().getDefaultInstance());
             ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
             boolean canPlaceIn = serverPlayer.getInventory().add(musicDisc);
             if (canPlaceIn && musicDisc.isEmpty()) {
                 musicDisc.setCount(1);
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.makeFakeItem();
                 }
@@ -155,7 +157,7 @@ public class NetMusicCommand {
                         ((serverPlayer.getRandom().nextFloat() - serverPlayer.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
                 serverPlayer.inventoryMenu.broadcastChanges();
             } else {
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.setNoPickUpDelay();
                     dropItem.setThrower(serverPlayer);

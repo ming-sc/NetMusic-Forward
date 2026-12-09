@@ -3,6 +3,7 @@ package com.github.tartaricacid.netmusic.inventory;
 import com.github.tartaricacid.netmusic.inventory.io.CDInput;
 import com.github.tartaricacid.netmusic.inventory.io.CDOutput;
 import com.github.tartaricacid.netmusic.item.ItemMusicCD;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -23,8 +24,8 @@ public class CDBurnerMenu extends AbstractContainerMenu {
     public CDBurnerMenu(int id, Inventory inventory) {
         super(TYPE, id);
 
-        this.addSlot(new ResourceHandlerSlot(input, input, 0, 147, 14));
-        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 67) {
+        this.addSlot(new ResourceHandlerSlot(input, input, 0, 147, 14, Slot.Section.INPUT));
+        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 67, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 // 输出栏只能取出不能放入
@@ -32,15 +33,7 @@ public class CDBurnerMenu extends AbstractContainerMenu {
             }
         });
 
-        for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(inventory, i, 8 + i * 18, 152));
-        }
-
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 94 + i * 18));
-            }
-        }
+        this.addStandardInventorySlots(inventory, 8, 94);
     }
 
     @Override
@@ -84,7 +77,7 @@ public class CDBurnerMenu extends AbstractContainerMenu {
             try (var tx = Transaction.openRoot()) {
                 int extractInput = this.input.extract(0, inputResource, 64, tx);
                 tx.commit();
-                player.getInventory().placeItemBackInInventory(inputResource.toStack(extractInput));
+                player.getInventory().placeItemBackInInventory(inputResource.toStack(extractInput), Prediction.SERVER_ONLY);
             }
         }
 
@@ -92,7 +85,7 @@ public class CDBurnerMenu extends AbstractContainerMenu {
             try (var tx = Transaction.openRoot()) {
                 int extractOutput = this.output.extract(0, outputResource, 64, tx);
                 tx.commit();
-                player.getInventory().placeItemBackInInventory(outputResource.toStack(extractOutput));
+                player.getInventory().placeItemBackInInventory(outputResource.toStack(extractOutput), Prediction.SERVER_ONLY);
             }
         }
     }
