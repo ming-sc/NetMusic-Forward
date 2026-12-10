@@ -1,5 +1,7 @@
+import net.fabricmc.loom.configuration.ide.RunConfigSettings
+
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.4.1'
 }
 
@@ -88,18 +90,19 @@ loom {
     accessWidenerPath = file("src/main/resources/netmusic.accesswidener")
     runs {
         client {
-            ideConfigGenerated = true
-            programArgs("--username", "_IMG_")
-            vmArg("-Djdk.httpclient.HttpClient.log=requests,responses,headers,errors")
+            getGenerateRunConfig().set(true)
+            getProgramArguments().addAll("--username", "_IMG_");
+            getJvmArguments().addAll("-Djdk.httpclient.HttpClient.log=requests,responses,headers,errors")
+            getRunDirectory().set(getProject().file("run/client"))
         }
 
         server {
-            ideConfigGenerated = true
-            runDir = "run/server"
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run/server-26.4"))
         }
     }
     runConfigs.configureEach {
-        ideConfigGenerated = true
+        getGenerateRunConfig().set(true)
     }
 }
 
@@ -125,6 +128,7 @@ dependencies {
 
     // JEI
     runtimeOnly("maven.modrinth:jei:${jei_version}")
+    runtimeOnly("net.mezzdev.config:mezz_config-${minecraft_version}-fabric:${mezzconfig_version}")
 
     // ModMenu
     implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
@@ -140,8 +144,6 @@ dependencies {
 
     // Forge Config API Port
     implementation("maven.modrinth:forge-config-api-port:${project.forge_config_api_port_version}")
-    implementation("com.electronwill.night-config:core:3.8.0")
-    implementation("com.electronwill.night-config:toml:3.8.0")
 
     // 车万女仆: 织姬
     // implementation("maven.modrinth:touhoulittlemaid-orihime:${project.touhoulittlemaid_orihime_version}")

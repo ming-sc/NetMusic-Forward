@@ -1,7 +1,7 @@
 package com.github.tartaricacid.netmusic.client.event;
 
 import com.github.tartaricacid.netmusic.config.GeneralConfig;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import org.apache.commons.lang3.math.NumberUtils;
 
 public class ConfigEvent {
