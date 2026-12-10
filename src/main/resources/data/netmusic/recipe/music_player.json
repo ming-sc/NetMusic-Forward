@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "netmusic:music_player"
+  },
+  "pattern": [
+    "  C",
+    " LN",
+    "OOO"
+  ],
+  "key": {
+    "C": "#c:ingots/copper",
+    "L": "minecraft:lightning_rod",
+    "N": "minecraft:note_block",
+    "O": "#minecraft:planks"
+  }
+}

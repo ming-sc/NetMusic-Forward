@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "netmusic:cd_burner"
+  },
+  "pattern": [
+    " L ",
+    "IRI",
+    "CCC"
+  ],
+  "key": {
+    "L": "minecraft:lightning_rod",
+    "I": "#c:nuggets/iron",
+    "R": "minecraft:redstone",
+    "C": "#c:ingots/copper"
+  }
+}
