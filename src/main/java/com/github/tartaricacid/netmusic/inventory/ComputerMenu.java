@@ -24,7 +24,12 @@ public class ComputerMenu extends AbstractContainerMenu {
         super(TYPE, id);
 
         this.addSlot(new ResourceHandlerSlot(input, input, 0, 147, 14));
-        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 79));
+        this.addSlot(new ResourceHandlerSlot(output, output, 0, 147, 79) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+        });
 
         for (int i = 0; i < 9; ++i) {
             this.addSlot(new Slot(inventory, i, 8 + i * 18, 192));

@@ -176,7 +176,7 @@ public class ComputerMenuScreen extends AbstractContainerScreen<ComputerMenu> {
         super.extractBackground(graphics, mouseX, mouseY, a);
         graphics.blit(RenderPipelines.GUI_TEXTURED, BG, leftPos, topPos, 0, 0,
                 imageWidth, imageHeight, 256, 256);
-        this.minecraft.gui.extractDeferredSubtitles();
+        this.minecraft.gui.hud.extractDeferredSubtitles();
     }
 
     @Override

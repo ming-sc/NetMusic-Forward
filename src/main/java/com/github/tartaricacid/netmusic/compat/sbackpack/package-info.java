@@ -1,7 +1,7 @@
 
-@MethodsReturnNonnullByDefault @ParametersAreNonnullByDefault
+@NullMarked @ParametersAreNonnullByDefault
 package com.github.tartaricacid.netmusic.compat.sbackpack;
 
-import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import javax.annotation.ParametersAreNonnullByDefault;
