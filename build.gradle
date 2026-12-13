@@ -91,11 +91,12 @@ loom {
             ideConfigGenerated = true
             programArgs("--username", "_IMG_")
             vmArg("-Djdk.httpclient.HttpClient.log=requests,responses,headers,errors")
+            runDir = "run/client"
         }
 
         server {
             ideConfigGenerated = true
-            runDir = "run/server"
+            runDir = "run/server-26.2"
         }
     }
     runConfigs.configureEach {
@@ -125,6 +126,7 @@ dependencies {
 
     // JEI
     runtimeOnly("maven.modrinth:jei:${jei_version}")
+    runtimeOnly("net.mezzdev.config:mezz_config-${minecraft_version}-fabric:${mezzconfig_version}")
 
     // ModMenu
     implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
@@ -140,8 +142,6 @@ dependencies {
 
     // Forge Config API Port
     implementation("maven.modrinth:forge-config-api-port:${project.forge_config_api_port_version}")
-    implementation("com.electronwill.night-config:core:3.8.0")
-    implementation("com.electronwill.night-config:toml:3.8.0")
 
     // 车万女仆: 织姬
     // implementation("maven.modrinth:touhoulittlemaid-orihime:${project.touhoulittlemaid_orihime_version}")
