@@ -3,6 +3,7 @@ package com.github.tartaricacid.netmusic.inventory;
 import com.github.tartaricacid.netmusic.inventory.io.CDInput;
 import com.github.tartaricacid.netmusic.inventory.io.CDOutput;
 import com.github.tartaricacid.netmusic.item.ItemMusicCD;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -84,7 +85,7 @@ public class CDBurnerMenu extends AbstractContainerMenu {
             try (var tx = Transaction.openRoot()) {
                 int extractInput = this.input.extract(0, inputResource, 64, tx);
                 tx.commit();
-                player.getInventory().placeItemBackInInventory(inputResource.toStack(extractInput));
+                player.getInventory().placeItemBackInInventory(inputResource.toStack(extractInput), Prediction.SERVER_ONLY);
             }
         }
 
@@ -92,7 +93,7 @@ public class CDBurnerMenu extends AbstractContainerMenu {
             try (var tx = Transaction.openRoot()) {
                 int extractOutput = this.output.extract(0, outputResource, 64, tx);
                 tx.commit();
-                player.getInventory().placeItemBackInInventory(outputResource.toStack(extractOutput));
+                player.getInventory().placeItemBackInInventory(outputResource.toStack(extractOutput), Prediction.SERVER_ONLY);
             }
         }
     }

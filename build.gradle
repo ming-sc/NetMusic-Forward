@@ -58,7 +58,7 @@ neoForge {
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            gameDirectory = project.file('runs/server-26.2')
+            gameDirectory = project.file('runs/server-26.3')
         }
 
         gameTestServer {
@@ -158,7 +158,7 @@ dependencies {
     // implementation 'maven.modrinth:touhou-little-maid:1.5.2-neoforge+mc1.21.1'
 
     // Cloth Config (配置界面库)
-    implementation "maven.modrinth:cloth-config:26.2.171+neoforge"
+    implementation "maven.modrinth:cloth-config:26.3.172+neoforge"
 
     // IPN
     // runtimeOnly "maven.modrinth:kotlin-for-forge:5.4.0"
@@ -166,14 +166,14 @@ dependencies {
     // implementation "maven.modrinth:inventory-profiles-next:neoforge-1.21-2.0.4"
 
     // JEI
-    runtimeOnly("mezz.jei:jei-26.2-neoforge:30.48.0.244")
+    runtimeOnly("mezz.jei:jei-26.3-neoforge:31.25.0.136")
 
     // Sound Physics Remastered
     // runtimeOnly("maven.modrinth:sound-physics-remastered:neoforge-1.21.1-1.5.1")
 
     // Sophisticated Backpacks
-    implementation "maven.modrinth:sophisticated-core:26.2-1.5.46.2537"
-    implementation "maven.modrinth:sophisticated-backpacks:26.2-3.26.27.2291"
+    implementation "maven.modrinth:sophisticated-core:26.3-1.5.48.2535"
+    implementation "maven.modrinth:sophisticated-backpacks:26.3-3.26.29.2294"
 }
 
 // 用于 neoforge.mods 里替换那一堆 ${xxxx}

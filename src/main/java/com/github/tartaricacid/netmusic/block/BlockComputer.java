@@ -1,7 +1,6 @@
 package com.github.tartaricacid.netmusic.block;
 
 import com.github.tartaricacid.netmusic.inventory.ComputerMenu;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +32,6 @@ public class BlockComputer extends HorizontalDirectionalBlock {
     protected static final VoxelShape SOUTH_AABB = rotateShape(Direction.SOUTH, Direction.NORTH, NORTH_AABB);
     protected static final VoxelShape EAST_AABB = rotateShape(Direction.SOUTH, Direction.EAST, NORTH_AABB);
     protected static final VoxelShape WEST_AABB = rotateShape(Direction.NORTH, Direction.EAST, NORTH_AABB);
-    protected static final MapCodec<BlockComputer> CODEC = simpleCodec(BlockComputer::new);
 
     public BlockComputer(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -118,10 +116,5 @@ public class BlockComputer extends HorizontalDirectionalBlock {
     public MenuProvider getMenuProvider(BlockState blockState, Level level, BlockPos blockPos) {
         return new SimpleMenuProvider((id, inventory, player) ->
                 new ComputerMenu(id, inventory), Component.literal("computer"));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }

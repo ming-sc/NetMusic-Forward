@@ -3,6 +3,7 @@ package com.github.tartaricacid.netmusic.inventory;
 import com.github.tartaricacid.netmusic.inventory.io.CDInput;
 import com.github.tartaricacid.netmusic.inventory.io.CDOutput;
 import com.github.tartaricacid.netmusic.item.ItemMusicCD;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -75,8 +76,8 @@ public class ComputerMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        player.getInventory().placeItemBackInInventory(input.getResource(0).toStack());
-        player.getInventory().placeItemBackInInventory(output.getResource(0).toStack());
+        player.getInventory().placeItemBackInInventory(input.getResource(0).toStack(), Prediction.SERVER_ONLY);
+        player.getInventory().placeItemBackInInventory(output.getResource(0).toStack(), Prediction.SERVER_ONLY);
     }
 
     public void setSongInfo(ItemMusicCD.SongInfo setSongInfo) {

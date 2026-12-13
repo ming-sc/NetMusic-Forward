@@ -1,10 +1,10 @@
-name: Gradle Package 26.2
+name: Gradle Package 26.3
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - "26.2"
+      - "26.3"
     paths:
       - 'src/main/**'
 

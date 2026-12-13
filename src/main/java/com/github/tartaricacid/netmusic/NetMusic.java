@@ -33,7 +33,7 @@ public class NetMusic {
         modEventBus.addListener(NetworkHandler::registerPacket);
         modEventBus.addListener(InitCapabilities::registerGenericItemHandlers);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, GeneralConfig.init());
+        modContainer.registerConfig(ModConfig.Type.LOCAL, GeneralConfig.init());
 
         // 尽可能早的注册精妙背包兼容
         SBackpackCompat.register();

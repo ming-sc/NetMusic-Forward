@@ -1,7 +1,6 @@
 package com.github.tartaricacid.netmusic.block;
 
 import com.github.tartaricacid.netmusic.inventory.CDBurnerMenu;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -24,8 +23,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public class BlockCDBurner extends HorizontalDirectionalBlock {
-    protected static final MapCodec<BlockCDBurner> CODEC = simpleCodec(BlockCDBurner::new);
-
     public BlockCDBurner(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
@@ -67,10 +64,5 @@ public class BlockCDBurner extends HorizontalDirectionalBlock {
     public MenuProvider getMenuProvider(BlockState blockState, Level level, BlockPos blockPos) {
         return new SimpleMenuProvider((id, inventory, player) ->
                 new CDBurnerMenu(id, inventory), Component.literal("cd_burner"));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }
