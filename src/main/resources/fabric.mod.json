@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "netmusic",
   "version": "${version}",
-  "name": "Net Music Mod : Forward",
+  "name": "Net Music : Forward",
   "description": "Keeping NetMusic moving forward with the latest Minecraft versions",
   "authors": [
     "IMG",
