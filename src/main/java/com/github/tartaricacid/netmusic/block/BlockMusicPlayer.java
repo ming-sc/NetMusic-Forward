@@ -1,10 +1,9 @@
 package com.github.tartaricacid.netmusic.block;
 
-import com.github.tartaricacid.netmusic.init.InitBlocks;
 import com.github.tartaricacid.netmusic.api.resolver.MusicPlayResolverManager;
+import com.github.tartaricacid.netmusic.init.InitBlocks;
 import com.github.tartaricacid.netmusic.item.ItemMusicCD;
 import com.github.tartaricacid.netmusic.tileentity.TileEntityMusicPlayer;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,7 +45,6 @@ public class BlockMusicPlayer extends HorizontalDirectionalBlock implements Enti
     public static final BooleanProperty CYCLE_DISABLE = BooleanProperty.create("cycle_disable");
 
     protected static final VoxelShape BLOCK_AABB = Block.box(2, 0, 2, 14, 6, 14);
-    protected static final MapCodec<BlockMusicPlayer> CODEC = simpleCodec(BlockMusicPlayer::new);
 
     public BlockMusicPlayer(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -215,10 +213,5 @@ public class BlockMusicPlayer extends HorizontalDirectionalBlock implements Enti
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }

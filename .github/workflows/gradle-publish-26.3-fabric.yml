@@ -1,10 +1,10 @@
-name: Gradle Package 26.2 Fabric
+name: Gradle Package 26.3 Fabric
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - "26.2-fabric"
+      - "26.3-fabric"
     paths:
       - 'src/main/**'
 

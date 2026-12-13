@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.4.1'
 }
 
@@ -88,19 +88,19 @@ loom {
     accessWidenerPath = file("src/main/resources/netmusic.accesswidener")
     runs {
         client {
-            ideConfigGenerated = true
-            programArgs("--username", "_IMG_")
-            vmArg("-Djdk.httpclient.HttpClient.log=requests,responses,headers,errors")
-            runDir = "run/client"
+            getGenerateRunConfig().set(true)
+            getProgramArguments().addAll("--username", "_IMG_");
+            getJvmArguments().addAll("-Djdk.httpclient.HttpClient.log=requests,responses,headers,errors")
+            getRunDirectory().set(getProject().file("run/client"))
         }
 
         server {
-            ideConfigGenerated = true
-            runDir = "run/server-26.2"
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run/server-26.3"))
         }
     }
     runConfigs.configureEach {
-        ideConfigGenerated = true
+        getGenerateRunConfig().set(true)
     }
 }
 
@@ -159,14 +159,16 @@ shadowJar {
         exclude(dependency('junit:junit'))
     }
 
+
     relocationPrefix = "com.github.tartaricacid.netmusic.soundlibs"
     enableAutoRelocation = true
 
     // 排除不需要的依赖项和资源
-    exclude 'META-INF/maven/**/*'
-    exclude 'META-INF/versions/**/*'
-    // 这个版权许可都已经手动添加进 licenses 里了
-    exclude 'META-INF/LICENSE'
+    getExcludes().addAll([
+            'META-INF/maven/**/*',
+            'META-INF/versions/**/*',
+            'META-INF/LICENSE'
+    ])
 
     // shadow 认为来自不同音频库的同名 service 文件是重复的
     // duplicatesStrategy 的默认值 EXCLUDE 会排除掉重复的 service 文件, 只保留第一个
@@ -200,6 +202,6 @@ java {
 
 jar {
     from("LICENSE") {
-        rename { "${it}_${project.base.archivesName.get()}" }
+        rename { "${it}_${base.archivesName.get()}" }
     }
 }

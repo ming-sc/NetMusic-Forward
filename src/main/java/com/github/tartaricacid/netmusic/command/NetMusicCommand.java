@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -57,14 +58,14 @@ public class NetMusicCommand {
             boolean canPlaceIn = serverPlayer.getInventory().add(musicDisc);
             if (canPlaceIn && musicDisc.isEmpty()) {
                 musicDisc.setCount(1);
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.makeFakeItem();
                 }
                 serverPlayer.level().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, ((serverPlayer.getRandom().nextFloat() - serverPlayer.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
                 serverPlayer.inventoryMenu.broadcastChanges();
             } else {
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.setNoPickUpDelay();
                     dropItem.setThrower(serverPlayer);
@@ -108,14 +109,14 @@ public class NetMusicCommand {
             boolean canPlaceIn = serverPlayer.getInventory().add(musicDisc);
             if (canPlaceIn && musicDisc.isEmpty()) {
                 musicDisc.setCount(1);
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.makeFakeItem();
                 }
                 serverPlayer.level().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, ((serverPlayer.getRandom().nextFloat() - serverPlayer.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
                 serverPlayer.inventoryMenu.broadcastChanges();
             } else {
-                ItemEntity dropItem = serverPlayer.drop(musicDisc, false);
+                ItemEntity dropItem = serverPlayer.drop(musicDisc, false, Prediction.SERVER_ONLY);
                 if (dropItem != null) {
                     dropItem.setNoPickUpDelay();
                     dropItem.setThrower(serverPlayer);

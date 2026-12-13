@@ -3,7 +3,6 @@ package com.github.tartaricacid.netmusic.block;
 import com.github.tartaricacid.netmusic.client.gui.BigMegaphoneScreenProxy;
 import com.github.tartaricacid.netmusic.init.InitBlocks;
 import com.github.tartaricacid.netmusic.tileentity.TileEntityBigMegaphone;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -30,8 +29,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public class BlockBigMegaphone extends HorizontalDirectionalBlock implements EntityBlock {
-    private static final MapCodec<BlockBigMegaphone> CODEC = simpleCodec(BlockBigMegaphone::new);
-
     public BlockBigMegaphone(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
@@ -93,10 +90,5 @@ public class BlockBigMegaphone extends HorizontalDirectionalBlock implements Ent
     protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(
             BlockEntityType<A> entityType, BlockEntityType<E> type, BlockEntityTicker<? super E> ticker) {
         return type == entityType ? (BlockEntityTicker<A>) ticker : null;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }
