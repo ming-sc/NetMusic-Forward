@@ -177,10 +177,28 @@ shadowJar {
 }
 
 processResources {
+    inputs.property "mod_id", project.archives_base_name
     inputs.property "version", project.version
+    inputs.property "mod_name", project.mod_name
+    inputs.property "mod_description", project.mod_description
+    inputs.property "mod_homepage", project.mod_homepage
+    inputs.property "mod_sources", project.mod_sources
+    inputs.property "mod_issues", project.mod_issues
+    inputs.property "loader_version", project.loader_version
+    inputs.property "minecraft_version", project.minecraft_version
+
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "mod_id": project.archives_base_name,
+                "version": project.version,
+                "mod_name": project.mod_name,
+                "mod_description": project.mod_description,
+                "mod_homepage": project.mod_homepage,
+                "mod_sources": project.mod_sources,
+                "mod_issues": project.mod_issues,
+                "loader_version": project.loader_version,
+                "minecraft_version": project.minecraft_version
+
     }
 }
 
