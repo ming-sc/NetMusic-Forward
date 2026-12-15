@@ -25,6 +25,7 @@ build
 eclipse
 runs
 src/test
+run
 
 # Files from Forge MDK
 forge*changelog.txt
