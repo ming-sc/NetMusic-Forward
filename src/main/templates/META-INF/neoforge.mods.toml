@@ -8,6 +8,9 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
+displayURL = "${mod_homepage}"
+issueTrackerURL = "${mod_issue_tracker}"
+iconFile = "icon.png"
 
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
