@@ -16,17 +16,17 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class InitModel {
 
-    public final static DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERER =
-            new DeferredClientRegister.BlockEntityRenderers(NetMusic.MOD_ID);
+    public final static DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERER =
+            DependentDeferredRegister.createBlockEntityRenderers(NetMusic.MOD_ID);
 
     public final static DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERER =
-            DeferredClientRegister.create(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, NetMusic.MOD_ID);
+            DependentDeferredRegister.create(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE.key(), NetMusic.MOD_ID);
 
     static {
         BLOCK_ENTITY_RENDERER.registerRenderer(InitBlocks.MUSIC_PLAYER_TE, MusicPlayerRenderer::new);
